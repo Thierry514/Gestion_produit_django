@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Détail Produit</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+<style>body{background:#f8f9fa}.card{border:none;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.07)}.btn{border-radius:8px}</style>
+</head>
+<body>
+<nav class="navbar navbar-dark bg-success mb-4"><div class="container">
+<a class="navbar-brand fw-bold" th:href="@{/produits}"><i class="bi bi-box-seam"></i> GestionProduits</a>
+<div class="navbar-nav flex-row gap-3">
+<a class="nav-link text-white" th:href="@{/produits}"><i class="bi bi-list-ul"></i> Produits</a>
+<a class="nav-link text-white" th:href="@{/produits/ajouter}"><i class="bi bi-plus-circle"></i> Ajouter</a>
+</div></div></nav>
+<div class="container">
+<div th:if="${succes}" class="alert alert-success alert-dismissible fade show"><span th:text="${succes}"></span><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+<h2 class="mb-4"><i class="bi bi-box"></i> Détail du Produit</h2>
+<div class="card col-md-6"><div class="card-body">
+<h4 th:text="${produit.nom}"></h4>
+<p class="text-muted" th:text="${produit.description}"></p>
+<hr>
+<p><strong>Prix :</strong> <span class="badge bg-success fs-6" th:text="${produit.prix} + ' €'"></span></p>
+<p><strong>Stock :</strong> <span th:text="${produit.stock}"></span> unités</p>
+<p><strong>Ajouté le :</strong> <span th:text="${#temporals.format(produit.dateAjout, 'dd/MM/yyyy HH:mm')}"></span></p>
+<div class="d-flex gap-2 mt-3">
+<a th:href="@{/produits/{id}/modifier(id=${produit.id})}" class="btn btn-warning"><i class="bi bi-pencil"></i> Modifier</a>
+<a th:href="@{/produits/{id}/supprimer(id=${produit.id})}" class="btn btn-danger"><i class="bi bi-trash"></i> Supprimer</a>
+<a th:href="@{/produits}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Retour</a>
+</div>
+</div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+</body></html>

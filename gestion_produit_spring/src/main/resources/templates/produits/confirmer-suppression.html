@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Supprimer</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+<style>body{background:#f8f9fa}.card{border:none;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.07)}.btn{border-radius:8px}</style>
+</head>
+<body>
+<nav class="navbar navbar-dark bg-success mb-4"><div class="container">
+<a class="navbar-brand fw-bold" th:href="@{/produits}"><i class="bi bi-box-seam"></i> GestionProduits</a>
+</div></nav>
+<div class="container">
+<h2 class="mb-4 text-danger"><i class="bi bi-exclamation-triangle"></i> Confirmer la suppression</h2>
+<div class="card col-md-5"><div class="card-body text-center">
+<p class="fs-5">Voulez-vous vraiment supprimer le produit</p>
+<p class="fs-4 fw-bold text-danger" th:text="'« ' + ${produit.nom} + ' »'"></p>
+<p class="text-muted">Cette action est irréversible.</p>
+<form th:action="@{/produits/{id}/supprimer(id=${produit.id})}" method="post" class="d-flex gap-2 justify-content-center mt-3">
+<button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Oui, supprimer</button>
+<a th:href="@{/produits}" class="btn btn-outline-secondary">Annuler</a>
+</form>
+</div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+</body></html>

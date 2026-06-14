@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des Produits</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body { background-color: #f8f9fa; }
+        .navbar-brand { font-weight: 700; }
+        .card { border: none; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.07); }
+        .btn { border-radius: 8px; }
+        .table th { background-color: #198754; color: white; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-dark bg-success mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/produits}"><i class="bi bi-box-seam"></i> GestionProduits</a>
+        <div class="navbar-nav flex-row gap-3">
+            <a class="nav-link text-white" th:href="@{/produits}"><i class="bi bi-list-ul"></i> Produits</a>
+            <a class="nav-link text-white" th:href="@{/produits/ajouter}"><i class="bi bi-plus-circle"></i> Ajouter</a>
+        </div>
+    </div>
+</nav>
+<div class="container">
+    <div th:if="${succes}" class="alert alert-success alert-dismissible fade show">
+        <span th:text="${succes}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2><i class="bi bi-box-seam"></i> Liste des Produits</h2>
+        <a th:href="@{/produits/ajouter}" class="btn btn-success"><i class="bi bi-plus-circle"></i> Ajouter un produit</a>
+    </div>
+    <div class="card">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0 align-middle">
+                <thead>
+                    <tr>
+                        <th>#</th><th>Nom</th><th>Description</th><th>Prix</th><th>Stock</th><th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                <tr th:each="p : ${produits}">
+                    <td th:text="${p.id}"></td>
+                    <td><strong th:text="${p.nom}"></strong></td>
+                    <td class="text-muted"><span th:text="${#strings.abbreviate(p.description != null ? p.description : '', 50)}"></span></td>
+                    <td><span class="badge bg-success" th:text="${p.prix} + ' €'"></span></td>
+                    <td>
+                        <span th:if="${p.stock > 10}" class="badge bg-success" th:text="${p.stock}"></span>
+                        <span th:if="${p.stock > 0 and p.stock <= 10}" class="badge bg-warning text-dark" th:text="${p.stock}"></span>
+                        <span th:if="${p.stock == 0}" class="badge bg-danger">Rupture</span>
+                    </td>
+                    <td class="text-end">
+                        <a th:href="@{/produits/{id}(id=${p.id})}" class="btn btn-sm btn-outline-info" title="Voir"><i class="bi bi-eye"></i></a>
+                        <a th:href="@{/produits/{id}/modifier(id=${p.id})}" class="btn btn-sm btn-outline-warning" title="Modifier"><i class="bi bi-pencil"></i></a>
+                        <a th:href="@{/produits/{id}/supprimer(id=${p.id})}" class="btn btn-sm btn-outline-danger" title="Supprimer"><i class="bi bi-trash"></i></a>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(produits)}">
+                    <td colspan="6" class="text-center text-muted py-4">Aucun produit enregistré.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
