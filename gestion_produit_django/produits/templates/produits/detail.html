@@ -1,0 +1,26 @@
+{% extends "produits/base.html" %}
+{% block title %}{{ produit.nom }}{% endblock %}
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-box"></i> Détail du Produit</h2>
+<div class="card col-md-6">
+    <div class="card-body">
+        <h4 class="card-title">{{ produit.nom }}</h4>
+        <p class="text-muted">{{ produit.description }}</p>
+        <hr>
+        <p><strong>Prix :</strong> <span class="badge bg-primary fs-6">{{ produit.prix }} €</span></p>
+        <p><strong>Stock :</strong> {{ produit.stock }} unités</p>
+        <p><strong>Ajouté le :</strong> {{ produit.date_ajout|date:"d/m/Y H:i" }}</p>
+        <div class="d-flex gap-2 mt-3">
+            <a href="{% url 'modifier_produit' produit.pk %}" class="btn btn-warning">
+                <i class="bi bi-pencil"></i> Modifier
+            </a>
+            <a href="{% url 'supprimer_produit' produit.pk %}" class="btn btn-danger">
+                <i class="bi bi-trash"></i> Supprimer
+            </a>
+            <a href="{% url 'liste_produits' %}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Retour
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
